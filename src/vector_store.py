@@ -1,22 +1,17 @@
+from pathlib import Path
 from langchain_community.vectorstores import FAISS
 
-
-def create_vectorstore(chunks, embeddings):
-    vectorstore = FAISS.from_documents(
-        chunks,
-        embeddings
-    )
-
-    return vectorstore
-
-
-def save_vectorstore(vectorstore, path):
-    vectorstore.save_local(path)
-
-
 def load_vectorstore(path, embeddings):
+
+    path = Path(path)
+
+    print("FAISS FILE:", path / "index.faiss")
+    print("PKL FILE:", path / "index.pkl")
+    print("FAISS EXISTS:", (path / "index.faiss").exists())
+    print("PKL EXISTS:", (path / "index.pkl").exists())
+
     return FAISS.load_local(
-        path,
+        str(path),
         embeddings,
         allow_dangerous_deserialization=True
     )
